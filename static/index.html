@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер спортивных результатов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <h1>🏆 Трекер спортивных результатов</h1>
+            <button id="openModalBtn" class="btn btn-primary" aria-label="Добавить новый результат">
+                + Добавить результат
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="records-section" aria-labelledby="records-heading">
+            <h2 id="records-heading">Личные рекорды</h2>
+            <div id="recordsGrid" class="records-grid"></div>
+        </section>
+
+        <section class="controls-section" aria-label="Фильтрация и сортировка">
+            <div class="control-group">
+                <label for="sportFilter">Вид спорта:</label>
+                <select id="sportFilter">
+                    <option value="">Все виды спорта</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="sortSelect">Сортировка:</label>
+                <select id="sortSelect">
+                    <option value="date">По дате (хронология)</option>
+                    <option value="value_desc">По значению (по убыванию)</option>
+                    <option value="value_asc">По значению (по возрастанию)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="chart-section" aria-labelledby="chart-heading">
+            <h2 id="chart-heading">Динамика результатов</h2>
+            <p id="chartHint" class="hint-text">Выберите конкретный вид спорта в фильтре выше, чтобы увидеть график прогресса.</p>
+            <div id="chartContainer" class="chart-container hidden"></div>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-heading">
+            <h2 id="results-heading">История тренировок и замеров</h2>
+            <div id="resultsGrid" class="results-grid"></div>
+        </section>
+    </main>
+
+    <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Новый результат</h2>
+                <button id="closeModalBtn" class="close-btn" aria-label="Закрыть окно">&times;</button>
+            </div>
+            <form id="resultForm">
+                <input type="hidden" id="resultId">
+                
+                <div class="form-group">
+                    <label for="sportInput">Вид спорта *</label>
+                    <input type="text" id="sportInput" placeholder="Например: Бег 5км, Жим лежа" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="metricInput">Метрика *</label>
+                    <select id="metricInput" required>
+                        <option value="distance">Дистанция (км / м)</option>
+                        <option value="time">Время (сек / мин)</option>
+                        <option value="weight">Вес (кг)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="valueInput">Значение (> 0) *</label>
+                    <input type="number" id="valueInput" step="0.01" min="0.01" placeholder="Например: 100.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateInput">Дата *</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+
+                <div id="formError" class="error-message hidden" role="alert"></div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
